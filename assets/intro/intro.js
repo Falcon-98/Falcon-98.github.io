@@ -255,11 +255,11 @@ const ROWS=V?[
  [['Falcon Forge','falcon-forge.png'],['Drive to MEGA','drive-to-mega.webp'],['Ferry','ferry.webp'],['Rekiya','rekiya.webp'],['LankaTwin','lankatwin.webp']],
  [['Jobs and Interns','jobs-and-interns.png'],['RECON-98','@tower-broadcast',0,0,'#10b981','#022c22'],['MedReader-SL','@file-prescription',0,0,'#14b8a6','#134e4a'],['OpenDLP-LK','opendlp-lk.png'],['RoleFit CV Studio','rolefit-cv-studio.png']],
  [['Subtitle Forge','subtitle-forge.png'],['Instax Studio Pro','instax-studio-pro.png'],['Raffle Draw App','raffle-draw.svg',0,'contain'],['MeetAcross','meetacross.png'],['FalconStream Pro','falconstream-pro.png']],
- [['GeoTracker Pro','geotracker.webp'],['Blue Team Cyber Dashboard','@user-shield',0,0,'#3b82f6','#0b1437'],['Falcon Tracker','falcon-tracker.png'],['Falcon Terminal','@terminal',0,0,'#64748b','#0f172a']],
+ [['GeoTracker Pro','geotracker.webp'],['Blue Team Cyber Dashboard','@user-shield',0,0,'#3b82f6','#0b1437'],['Falcon Tracker','falcon-tracker.png'],['Falcon Terminal','@terminal',0,0,'#64748b','#0f172a'],['Tsunami Lab','tsunami-lab.svg']],
  [['Dev Ceylon','dev-ceylon.webp',1,'contain'],['MSS Travels & Tours','mss-travels.webp',1,'contain'],['SIHINA 2026','sihina.webp',1,'contain'],['Avish Taxi','avish-taxi.svg',1,'cover']]]:[
  [['Falcon Forge','falcon-forge.png'],['Drive to MEGA','drive-to-mega.webp'],['Ferry','ferry.webp'],['Rekiya','rekiya.webp'],['LankaTwin','lankatwin.webp'],['Jobs and Interns','jobs-and-interns.png'],['RECON-98','@tower-broadcast',0,0,'#10b981','#022c22'],['MedReader-SL','@file-prescription',0,0,'#14b8a6','#134e4a']],
  [['OpenDLP-LK','opendlp-lk.png'],['RoleFit CV Studio','rolefit-cv-studio.png'],['Subtitle Forge','subtitle-forge.png'],['Instax Studio Pro','instax-studio-pro.png'],['Raffle Draw App','raffle-draw.svg',0,'contain'],['MeetAcross','meetacross.png'],['FalconStream Pro','falconstream-pro.png'],['GeoTracker Pro','geotracker.webp']],
- [['Blue Team Cyber Dashboard','@user-shield',0,0,'#3b82f6','#0b1437'],['Falcon Tracker','falcon-tracker.png'],['Falcon Terminal','@terminal',0,0,'#64748b','#0f172a'],['Dev Ceylon','dev-ceylon.webp',1,'contain'],['MSS Travels & Tours','mss-travels.webp',1,'contain'],['SIHINA 2026','sihina.webp',1,'contain'],['Avish Taxi','avish-taxi.svg',1,'cover']]];
+ [['Blue Team Cyber Dashboard','@user-shield',0,0,'#3b82f6','#0b1437'],['Falcon Tracker','falcon-tracker.png'],['Falcon Terminal','@terminal',0,0,'#64748b','#0f172a'],['Tsunami Lab','tsunami-lab.svg'],['Dev Ceylon','dev-ceylon.webp',1,'contain'],['MSS Travels & Tours','mss-travels.webp',1,'contain'],['SIHINA 2026','sihina.webp',1,'contain'],['Avish Taxi','avish-taxi.svg',1,'cover']]];
 $('rows').innerHTML=ROWS.map((_,i)=>`<div class="row" id="r${i+1}"></div>`).join('');
 const chip=p=>{let lg;
   if(p[1][0]==='@'){const[vb,d]=ICO[p[1].slice(1)];lg=`<div class="lg ic" style="background:linear-gradient(145deg,${p[4]},${p[5]})"><svg viewBox="${vb}" width="58" height="58" fill="#fff">${d}</svg></div>`}
@@ -374,7 +374,7 @@ function render(t){
   // S4 — counter + product marquee
   if(t>=14&&t<20.2){const lt=t-14;
     const c=root.querySelector('#s4 .count'),cp=oE(P(lt,0,.5));c.style.opacity=cp;c.style.transform=`scale(${.8+.2*cp+kick*.02})`;
-    $('num').textContent=Math.round(23*ioC(P(lt,.1,1.6)));
+    $('num').textContent=Math.round(24*ioC(P(lt,.1,1.6)));
     const rp=oE(P(lt,.6,1.2));
     const mv=ioC(clamp((lt-1.0)/4.75));  // every chip crosses the screen once
     ROWS.forEach((_,j)=>{const i=j+1,m=V?110:80,span=Math.max(0,ROWW[j]-W+2*m), x=j%2?(-span+m)+span*mv:m-span*mv;$('r'+i).style.transform=`translateX(${x}px)`});
